@@ -144,8 +144,8 @@ layers:
     - {type: trans}
     - '&p_email'
   - - {type: trans}
-    - {type: trans}
-    - {type: trans}
+    - USB
+    - BLE
     - $$mdi:volume-mute$$
     - $$mdi:volume-low$$
     - VOLUME UP

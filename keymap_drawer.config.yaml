@@ -96,6 +96,8 @@ parse_config:
     "&bt BT_SEL 2": {t: "$$mdi:bluetooth$$", s: "2"}
     "&bt BT_SEL 3": {t: "$$mdi:bluetooth$$", s: "3"}
     "&bt BT_SEL 4": {t: "$$mdi:bluetooth$$", s: "4"}
+    "&out OUT_USB": "USB"
+    "&out OUT_BLE": "BLE"
 
     # ── Brightness ───────────────────────────────────────────────────────────
     "&kp C_BRIGHTNESS_INC": "$$mdi:brightness-7$$"

@@ -78,10 +78,24 @@ I've [open-sourced](https://github.com/WillACosta/boardsource-wireless-plate-fil
 
 > For further information go to the [official documentation](https://v0-3-branch.zmk.dev/docs/user-setup#flashing-uf2-files) for ZMK.
 
+### BLE Dongle mode
+
+1. Build the Scanner-compatible Prospector Trimode Receiver with `CONFIG_PROSPECTOR_KEYBOARD_NAME="Bs Corne"`. The Corne’s Scanner module sets this Bluetooth name at startup. [Prospector build and recovery guide](https://github.com/WillACosta/prospector/blob/feat/trimode-receiver/firmware/README.md)
+2. Before powering Prospector for first pairing, wake both Corne halves and open the **dev** layer by holding the middle left thumb key, then the middle right thumb key. Tap the key at the base-layer **G** position to select BLE slot **4**. If that slot holds a different host's bond, tap **Esc** (the base-layer Shift/Esc position) on **dev** to clear only the selected slot. Keep slot 4 selected while pairing.
+3. On **dev**, tap **X** to prefer BLE, then connect Prospector with a USB data cable, double-tap its reset button, and copy the UF2 to its bootloader drive. Wait for **Keyboard connected** and **USB ready**, then type. If pairing times out, unplug and reconnect Prospector to reopen its two-minute pairing window.
+
+| To use | On the **dev** layer |
+| --- | --- |
+| Prospector | Tap **G** for slot 4, then **X** for BLE. |
+| Direct Bluetooth | Tap **A**, **S**, **D**, or **F** for slots 0–3, then **X** for BLE. |
+| Direct USB | Connect the left half to the computer and tap **Z** for USB. |
+
+**Z** and **X** are the new output bindings. With the previous Corne firmware, you can pair and use the dongle on slot 4 with the Corne's USB cable unplugged. The existing Prospector Scanner module still advertises keyboard status separately.
+
 ### Intermittent right-half connection
 
 The left half is the split **central** and the right half is the BLE **peripheral**. A right-half dropout is therefore normally the inter-half BLE connection, not the Bluetooth connection to the computer. The normal firmware uses ZMK's connection-stability setting (1M PHY), maximum nRF52840 transmit power, and the HolyIOT module's built-in 32 kHz crystal.
 
 If the right half still drops out, first confirm that it does so while both halves are fully charged and close together. Then flash `reset_left` and `reset_right`, flash the regular left/right firmware again, and reset both halves at roughly the same time. This clears and recreates the stored split bond; ordinary firmware flashing does not clear it.
 
-The workflow also builds `bs_corne_left_debug` and `bs_corne_right_debug`. Flash these only to capture a recurrence over USB: they expose a USB serial log and consume more power. On macOS, connect with `cu -l /dev/tty.usbmodem*` after identifying the device with `ls /dev/tty.usbmodem*`. While testing over USB, select BLE output from the device layer using the output-toggle binding if keystrokes need to continue going to the paired host. Logs that show the peripheral disconnecting implicate the split link; a host-only disconnect with a still-working right half implicates the host adapter/profile instead.
+The workflow also builds `bs_corne_left_debug` and `bs_corne_right_debug`. Flash these only to capture a recurrence over USB: they expose a USB serial log and consume more power. On macOS, connect with `cu -l /dev/tty.usbmodem*` after identifying the device with `ls /dev/tty.usbmodem*`. While testing over USB, select BLE output with **X** on the **dev** layer if keystrokes need to continue going to the paired host. Logs that show the peripheral disconnecting implicate the split link; a host-only disconnect with a still-working right half implicates the host adapter/profile instead.
