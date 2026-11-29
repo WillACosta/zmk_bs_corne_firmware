@@ -80,8 +80,8 @@ I've [open-sourced](https://github.com/WillACosta/boardsource-wireless-plate-fil
 
 ### BLE Dongle mode
 
-1. Build the Scanner-compatible Prospector Trimode Receiver with `CONFIG_PROSPECTOR_KEYBOARD_NAME="Bs Corne"`. The Corne’s Scanner module sets this Bluetooth name at startup. [Prospector build and recovery guide](https://github.com/WillACosta/prospector/blob/feat/trimode-receiver/firmware/README.md)
-2. Before powering Prospector for first pairing, wake both Corne halves and open the **dev** layer by holding the middle left thumb key, then the middle right thumb key. Tap the key at the base-layer **G** position to select BLE slot **4**. If that slot holds a different host's bond, tap **Esc** (the base-layer Shift/Esc position) on **dev** to clear only the selected slot. Keep slot 4 selected while pairing.
+1. Flash the current Corne firmware and use a Prospector Trimode Receiver image built for `BLE Corne`, the keyboard’s Bluetooth name. The Prospector CI artifact includes an image for this Corne. [Prospector build and recovery guide](https://github.com/WillACosta/prospector/blob/feat/trimode-receiver/firmware/README.md)
+2. Before powering Prospector for first pairing, wake both Corne halves and open the **dev** layer by holding the middle left thumb key, then the middle right thumb key. Tap the key at the base-layer **G** position to select BLE slot **4**. If you paired or tried to pair this slot with an earlier image, tap **Esc** (the base-layer Shift/Esc position) on **dev** to clear only that slot. If Prospector was previously paired, clear its bond with the Prospector recovery UF2 before flashing the receiver image. Keep slot 4 selected while pairing.
 3. On **dev**, tap **X** to prefer BLE, then connect Prospector with a USB data cable, double-tap its reset button, and copy the UF2 to its bootloader drive. Wait for **Keyboard connected** and **USB ready**, then type. If pairing times out, unplug and reconnect Prospector to reopen its two-minute pairing window.
 
 | To use | On the **dev** layer |
@@ -90,7 +90,7 @@ I've [open-sourced](https://github.com/WillACosta/boardsource-wireless-plate-fil
 | Direct Bluetooth | Tap **A**, **S**, **D**, or **F** for slots 0–3, then **X** for BLE. |
 | Direct USB | Connect the left half to the computer and tap **Z** for USB. |
 
-**Z** and **X** are the new output bindings. With the previous Corne firmware, you can pair and use the dongle on slot 4 with the Corne's USB cable unplugged. The existing Prospector Scanner module still advertises keyboard status separately.
+Keep both halves on during pairing. If the receiver shows **USB not ready** after the keyboard connects, try a known USB data cable and a direct computer port.
 
 ### Intermittent right-half connection
 

@@ -7,7 +7,6 @@ include:
   - board: blecorne_right
     shield: nice_view
     artifact-name: bs_corne_right
-    cmake-args: -DCONFIG_ZMK_STATUS_ADVERTISEMENT=n
 
   - board: blecorne_left
     shield: settings_reset
@@ -28,5 +27,4 @@ include:
   - board: blecorne_right
     shield: nice_view
     snippet: zmk-usb-logging
-    cmake-args: -DCONFIG_ZMK_STATUS_ADVERTISEMENT=n
     artifact-name: bs_corne_right_debug
