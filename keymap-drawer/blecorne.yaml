@@ -154,7 +154,7 @@ layers:
     - $$mdi:gesture-swipe-up$$
     - $$mdi:gesture-swipe-right$$
     - {type: trans}
-    - {type: trans}
+    - '&w_email'
   - - {type: trans}
     - {type: held}
     - {type: trans}
