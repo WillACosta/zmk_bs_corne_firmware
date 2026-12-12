@@ -33,7 +33,7 @@ layers:
     - num
     - {t: ⌥, type: ghost}
   sym:
-  - - {type: trans}
+  - - {t: '$$mdi:restart$$', type: held}
     - '!'
     - '@'
     - '#'
@@ -44,7 +44,7 @@ layers:
     - '*'
     - (
     - )
-    - {type: trans}
+    - {t: '$$mdi:restart$$', type: held}
   - - $$mdi:backspace-reverse$$
     - {type: trans}
     - /
