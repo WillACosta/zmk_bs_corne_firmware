@@ -202,10 +202,10 @@
         symb_layer {
             display-name = "sym";
             bindings = <
-&trans      &kp EXCLAMATION  &kp AT_SIGN   &kp HASH       &kp DOLLAR        &kp PERCENT        &kp CARET  &kp AMPERSAND  &kp ASTERISK  &kp LEFT_PARENTHESIS  &kp RIGHT_PARENTHESIS  &trans
-&kp DELETE  &trans           &kp SLASH     &kp BACKSLASH  &kp LEFT_BRACKET  &kp RIGHT_BRACKET  &kp MINUS  &kp EQUAL      &kp GRAVE     &kp PERIOD            &trans                 &trans
-&trans      &trans           &kp QUESTION  &kp PIPE       &kp LEFT_BRACE    &kp RIGHT_BRACE    &kp UNDER  &kp PLUS       &kp TILDE     &kp COMMA             &trans                 &trans
-                                           &trans         &none             &trans             &trans     &mo 3          &trans
+&bootloader  &kp EXCLAMATION  &kp AT_SIGN   &kp HASH       &kp DOLLAR        &kp PERCENT        &kp CARET  &kp AMPERSAND  &kp ASTERISK  &kp LEFT_PARENTHESIS  &kp RIGHT_PARENTHESIS  &bootloader
+&kp DELETE   &trans           &kp SLASH     &kp BACKSLASH  &kp LEFT_BRACKET  &kp RIGHT_BRACKET  &kp MINUS  &kp EQUAL      &kp GRAVE     &kp PERIOD            &trans                 &trans
+&trans       &trans           &kp QUESTION  &kp PIPE       &kp LEFT_BRACE    &kp RIGHT_BRACE    &kp UNDER  &kp PLUS       &kp TILDE     &kp COMMA             &trans                 &trans
+                                            &trans         &none             &trans             &trans     &mo 3          &trans
             >;
         };
 
