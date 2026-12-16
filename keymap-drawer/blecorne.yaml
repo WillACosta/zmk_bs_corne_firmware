@@ -143,8 +143,8 @@ layers:
     - $$mdi:cursor-move$$
     - {type: trans}
     - '&p_email'
-  - - {type: trans}
-    - {type: trans}
+  - - USB
+    - BLE
     - {type: trans}
     - $$mdi:volume-mute$$
     - $$mdi:volume-low$$
