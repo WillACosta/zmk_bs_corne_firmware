@@ -33,7 +33,7 @@ layers:
     - num
     - {t: ⌥, type: ghost}
   sym:
-  - - {type: trans}
+  - - {t: '$$mdi:restart$$', type: held}
     - '!'
     - '@'
     - '#'
@@ -44,7 +44,7 @@ layers:
     - '*'
     - (
     - )
-    - {type: trans}
+    - {t: '$$mdi:restart$$', type: held}
   - - $$mdi:backspace-reverse$$
     - {type: trans}
     - /
@@ -154,7 +154,7 @@ layers:
     - $$mdi:gesture-swipe-up$$
     - $$mdi:gesture-swipe-right$$
     - {type: trans}
-    - {type: trans}
+    - '&w_email'
   - - {type: trans}
     - {type: held}
     - {type: trans}
